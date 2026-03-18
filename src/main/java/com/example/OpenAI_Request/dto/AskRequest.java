@@ -6,7 +6,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class PromptRequestDTO {
+public class AskRequest {
 
     @NotBlank
     private String prompt;

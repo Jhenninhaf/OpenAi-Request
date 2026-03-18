@@ -1,9 +1,9 @@
 package com.example.OpenAI_Request.service;
 
-import com.example.OpenAI_Request.client.OpenAiClient;
+import com.example.OpenAI_Request.client.GptClient;
 import com.example.OpenAI_Request.domain.PromptEntity;
-import com.example.OpenAI_Request.dto.PromptRequestDTO;
-import com.example.OpenAI_Request.dto.PromptResponseDTO;
+import com.example.OpenAI_Request.dto.AskRequest;
+import com.example.OpenAI_Request.dto.AskResponse;
 import com.example.OpenAI_Request.repository.PromptRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -14,13 +14,17 @@ import java.util.NoSuchElementException;
 
 @Service
 @RequiredArgsConstructor
-public class PromptService {
+public class AskService {
 
-    private final OpenAiClient openAiClient;
+    private final GptClient gptClient;
     private final PromptRepository repository;
 
-    public PromptResponseDTO createPromptAndPersistGptResponse(PromptRequestDTO dto) {
-        String gptResponseContent = openAiClient.requestChatCompletionContent(dto.getPrompt());
+    private static final String SYSTEM_PROMPT =
+            "Answer with ONLY the final exact value. No explanation. No text. No formatting. Examples: 3, 4, true, false.";
+
+    public AskResponse createPromptAndPersistGptResponse(AskRequest dto) {
+        String gptResponseContent =
+                gptClient.requestChatCompletionContent(SYSTEM_PROMPT, dto.getPrompt());
 
         PromptEntity entityToSave = PromptEntity.builder()
                 .prompt(dto.getPrompt())
@@ -30,17 +34,17 @@ public class PromptService {
 
         PromptEntity savedEntity = repository.save(entityToSave);
 
-        return PromptResponseDTO.builder()
+        return AskResponse.builder()
                 .id(savedEntity.getId())
                 .prompt(savedEntity.getPrompt())
                 .gptResponseJson(savedEntity.getGptResponseJson())
                 .build();
     }
 
-    public List<PromptResponseDTO> listAllPrompts() {
+    public List<AskResponse> listAllPrompts() {
         return repository.findAll()
                 .stream()
-                .map(entity -> PromptResponseDTO.builder()
+                .map(entity -> AskResponse.builder()
                         .id(entity.getId())
                         .prompt(entity.getPrompt())
                         .gptResponseJson(entity.getGptResponseJson())
@@ -48,11 +52,11 @@ public class PromptService {
                 .toList();
     }
 
-    public PromptResponseDTO getPromptById(Long id) {
+    public AskResponse getPromptById(Long id) {
         PromptEntity entity = repository.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("Prompt não encontrado"));
 
-        return PromptResponseDTO.builder()
+        return AskResponse.builder()
                 .id(entity.getId())
                 .prompt(entity.getPrompt())
                 .gptResponseJson(entity.getGptResponseJson())

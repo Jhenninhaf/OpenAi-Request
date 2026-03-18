@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @Getter
 @Builder
-public class PromptResponseDTO {
+public class AskResponse {
 
     private Long id;
     private String prompt;

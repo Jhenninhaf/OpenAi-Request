@@ -1,8 +1,8 @@
 package com.example.OpenAI_Request.controller;
 
-import com.example.OpenAI_Request.dto.PromptRequestDTO;
-import com.example.OpenAI_Request.dto.PromptResponseDTO;
-import com.example.OpenAI_Request.service.PromptService;
+import com.example.OpenAI_Request.dto.AskRequest;
+import com.example.OpenAI_Request.dto.AskResponse;
+import com.example.OpenAI_Request.service.AskService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -12,22 +12,22 @@ import java.util.List;
 @RestController
 @RequestMapping("/prompts")
 @RequiredArgsConstructor
-public class PromptController {
+public class AskController {
 
-    private final PromptService service;
+    private final AskService service;
 
     @PostMapping
-    public PromptResponseDTO createPromptAndPersistGptResponse(@RequestBody @Valid PromptRequestDTO dto) {
+    public AskResponse createPromptAndPersistGptResponse(@RequestBody @Valid AskRequest dto) {
         return service.createPromptAndPersistGptResponse(dto);
     }
 
     @GetMapping
-    public List<PromptResponseDTO> listAllPrompts() {
+    public List<AskResponse> listAllPrompts() {
         return service.listAllPrompts();
     }
 
     @GetMapping("/{id}")
-    public PromptResponseDTO getPromptById(@PathVariable Long id) {
+    public AskResponse getPromptById(@PathVariable Long id) {
         return service.getPromptById(id);
     }
 }
