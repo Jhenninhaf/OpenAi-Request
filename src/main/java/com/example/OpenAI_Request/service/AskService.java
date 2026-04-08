@@ -4,6 +4,7 @@ import com.example.OpenAI_Request.client.GptClient;
 import com.example.OpenAI_Request.domain.PromptEntity;
 import com.example.OpenAI_Request.dto.AskRequest;
 import com.example.OpenAI_Request.dto.AskResponse;
+import com.example.OpenAI_Request.exception.ResourceNotFoundException;
 import com.example.OpenAI_Request.repository.PromptRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -54,7 +55,8 @@ public class AskService {
 
     public AskResponse getPromptById(Long id) {
         PromptEntity entity = repository.findById(id)
-                .orElseThrow(() -> new NoSuchElementException("Prompt não encontrado"));
+                .orElseThrow(() -> new
+                        ResourceNotFoundException("Prompt não encontrado com o ID: " + id));
 
         return AskResponse.builder()
                 .id(entity.getId())
@@ -62,4 +64,7 @@ public class AskService {
                 .gptResponseJson(entity.getGptResponseJson())
                 .build();
     }
+
+
+
 }
