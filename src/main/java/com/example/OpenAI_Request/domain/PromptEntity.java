@@ -26,4 +26,5 @@ public class PromptEntity {
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
+
 }
